@@ -23,14 +23,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.*
 import app.mb.account.MbApplication
 import app.mb.account.data.ThemeMode
 import app.mb.account.ui.MbTheme
+
+private val PasswordMask = VisualTransformation { text ->
+    TransformedText(AnnotatedString("•".repeat(text.length)), OffsetMapping.Identity)
+}
 
 private const val REQUIRED = "并发需要 Android 9 及以上版本支持独立目录"
 private const val ORIGIN = "https://probe.invalid"
@@ -107,7 +114,7 @@ abstract class AccountActivity(private val slot: String) : ComponentActivity() {
             OutlinedTextField(user, { user = it }, Modifier.weight(1f), label = { Text("用户名") }, singleLine = true)
             OutlinedTextField(password, { password = it }, Modifier.weight(1f), label = { Text("密码") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                visualTransformation = PasswordVisualTransformation(), singleLine = true)
+                visualTransformation = PasswordMask, singleLine = true)
         }
         Button(enabled = !busy, onClick = {
             stopProbe()

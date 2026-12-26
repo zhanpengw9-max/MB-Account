@@ -90,8 +90,8 @@ internal class Forwarder(
                     receivedTunnel = true
                     output.write("HTTP/1.1 200 Connection Established\r\n\r\n".toByteArray())
                     thread {
-                        runCatching { input.copyTo(send) }
-                        runCatching { remote.shutdownOutput() }
+                        try { input.copyTo(send) } catch (_: Exception) { }
+                        try { remote.shutdownOutput() } catch (_: Exception) { }
                     }
                 } else {
                     val path = if (proxy.socks) address.removePrefix("http://$TARGET") else address
@@ -108,7 +108,7 @@ internal class Forwarder(
 
     override fun close() {
         listener.close()
-        sockets.forEach { runCatching { it.close() } }
+        sockets.forEach { try { it.close() } catch (_: Exception) { } }
         sockets.clear()
     }
 }
