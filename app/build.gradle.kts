@@ -27,6 +27,7 @@ android {
 
     defaultConfig {
         applicationId = "app.mb.account"
+        buildConfigField("boolean", "SHOW_DUAL_ACCOUNT_TEST", "false")
         minSdk = 26
         targetSdk = 36
         versionCode = appVersionCode
@@ -67,7 +68,20 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        val releaseType = getByName("release")
+        for (variantName in listOf("feasibilityRelease", "feasibilitySuffixRelease")) {
+            create(variantName) {
+                initWith(releaseType)
+                signingConfig = signingConfigs.getByName("debug")
+                matchingFallbacks += "release"
+                buildConfigField("boolean", "SHOW_DUAL_ACCOUNT_TEST", "true")
+                if (variantName == "feasibilitySuffixRelease") {
+                    applicationIdSuffix = ".feas"
+                }
+            }
+        }
         debug {
+            buildConfigField("boolean", "SHOW_DUAL_ACCOUNT_TEST", "true")
             isMinifyEnabled = false
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
