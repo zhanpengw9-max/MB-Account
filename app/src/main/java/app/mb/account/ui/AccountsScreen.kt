@@ -267,6 +267,11 @@ fun AccountsScreen(
                 .fillMaxSize()
                 .padding(padding),
         ) {
+            if (app.mb.account.BuildConfig.DEBUG && !selecting) {
+                androidx.compose.material3.TextButton(
+                    onClick = { app.mb.account.feasibility.launchPair(context) },
+                ) { Text("双账号验证") }
+            }
             // Header
             Row(
                 modifier = Modifier
