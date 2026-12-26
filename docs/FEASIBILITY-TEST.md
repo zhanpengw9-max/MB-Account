@@ -7,6 +7,12 @@
 工作流文件在默认分支可用后，在 Actions → Dual account debug → Run workflow 选择实验分支，下载 dual-account-debug，解压安装 APK。只有手动触发，无需发布签名。等价命令为 JDK 21、Android SDK 37.1、Build Tools 37.0.0 下运行
 `./gradlew -PabiSplits=false :app:testDebugUnitTest :app:assembleDebug`。
 
+## 安装排查
+
+解压后对 `app-debug.apk` 运行 `sha256sum app-debug.apk`，与 Verify standalone debug APK 日志中的 APK 哈希比对。不要使用外层 ZIP 的哈希。CI 验签时指定 API 23 以覆盖 v1，应用最低版本仍为 API 26。
+
+连接测试机后运行 `adb shell getprop ro.build.version.sdk` 和 `adb install -r app-debug.apk`，保留完整安装结果。若提示 UPDATE_INCOMPATIBLE，检查旧 debug 包与本次 CI 的证书 SHA-256。不同 runner 可能生成不同调试密钥，卸载旧包会清除其数据。若 ADB 成功，另用系统文件管理器打开同一 APK，对比浏览器入口。
+
 ## 真机步骤
 
 1. 记录设备、ROM、Android、WebView 版本及网络。准备出口已知且不同的两个测试代理，并在网关观察手机出站连接。记录无代理出口作为对照。代理主机建议填 IP，填域名会在设备解析代理地址。
