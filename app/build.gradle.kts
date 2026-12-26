@@ -33,6 +33,11 @@ android {
     }
 
     signingConfigs {
+        getByName("debug") {
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = file(keystorePath!!)
