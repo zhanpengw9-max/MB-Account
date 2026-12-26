@@ -56,6 +56,26 @@
         tools:targetApi="37">
 
         <activity
+            android:name=".feasibility.AccountAActivity"
+            android:label="账号 A"
+            android:process=":acct_a"
+            android:taskAffinity="${applicationId}.acct_a"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+
+        <activity
+            android:name=".feasibility.AccountBActivity"
+            android:label="账号 B"
+            android:process=":acct_b"
+            android:taskAffinity="${applicationId}.acct_b"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
             android:enableOnBackInvokedCallback="true"
