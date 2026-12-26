@@ -67,8 +67,27 @@ import app.mb.account.ui.UpdateDialog
 import app.mb.account.ui.SplashScreen
 
 class MbApplication : Application() {
+    var directorySlot: String? = null
+        private set
+    private var testProcess = false
+
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        if (android.os.Build.VERSION.SDK_INT < 28) return
+        val slot = when (Application.getProcessName()) {
+            "$packageName:acct_a" -> "a"
+            "$packageName:acct_b" -> "b"
+            else -> return
+        }
+        testProcess = true
+        // Before providers, feature probes and any WebView construction.
+        runCatching { android.webkit.WebView.setDataDirectorySuffix("acct_$slot") }
+            .onSuccess { directorySlot = slot }
+    }
+
     override fun onCreate() {
         super.onCreate()
+        if (testProcess) return
         // Keep the last crash on device so it can be reported from
         // Settings > Tentang instead of vanishing with the process.
         val previous = Thread.getDefaultUncaughtExceptionHandler()
