@@ -4,7 +4,7 @@
 
 # MB Account
 
-**Browser multi-akun untuk Android — akun tanpa limit, sesi terpisah total.**
+**Browser Android untuk banyak akun tanpa batas jumlah akun.**
 
 [![Release](https://github.com/XbibzOfficial777/MB-Account/actions/workflows/release.yml/badge.svg)](https://github.com/XbibzOfficial777/MB-Account/actions/workflows/release.yml)
 [![Latest Release](https://img.shields.io/github/v/release/XbibzOfficial777/MB-Account?style=flat-square&color=E1061B&label=release)](https://github.com/XbibzOfficial777/MB-Account/releases/latest)
@@ -34,11 +34,9 @@
 
 ## Tentang
 
-**MB Account** adalah aplikasi Android native untuk mengelola banyak akun web
-dalam satu tempat. Setiap akun punya sesi browser sendiri yang **terisolasi
-penuh** — cookie, local/session storage, IndexedDB, cache, dan service worker
-tidak pernah tercampur antar akun. Login akun A tidak akan mengganggu akun B,
-sebanyak apa pun akunmu.
+**MB Account** memakai profil WebView bernama untuk akun web. Browser lama bisa memakai penyimpanan bersama jika pengikatan profil gagal. Lihat [audit](docs/AUDIT.md). Gunakan hanya akun uji.
+
+Di cabang `feasibility/dual-account`, [uji A/B](docs/FEASIBILITY-TEST.md) memakai dua konfigurasi tetap dari enam preset perangkat. Uji ini memerlukan direktori terpisah, verifikasi profil dan injeksi saat dokumen mulai dimuat. Pengujian proksi hanya mencakup halaman cek IP. JavaScript tidak mengubah TLS atau sensor. WebRTC dapat membocorkan IP. Belum ada perlindungan VPN/TUN. Lihat [rencana implementasi](docs/IMPLEMENTATION-PLAN.md).
 
 Dibangun dengan **Kotlin + Jetpack Compose + Material 3 Expressive**, tema
 hitam–merah dari ikonnya, animasi spring yang smooth, dan splash screen
@@ -134,9 +132,9 @@ app/src/main/java/app/mb/account/
 
 Butuh JDK 21 dan Android SDK Platform 37.1 + Build-Tools 36.0.0.
 
+Jalankan dari direktori utama cabang ini.
+
 ```bash
-git clone https://github.com/XbibzOfficial777/MB-Account.git
-cd MB-Account
 ./gradlew :app:testDebugUnitTest   # unit test
 ./gradlew :app:assembleDebug       # APK debug
 ```

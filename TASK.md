@@ -2,6 +2,11 @@
 
 > App: **MB Account** · Package: `app.mb.account` · About: **Xbibz Official Technology ID**
 
+## Prototipe lingkungan Android
+
+- [x] Model lingkungan, enam preset, generator skrip, kode unit test dan integrasi halaman uji A/B.
+- [ ] Jalankan CI dan [uji Xiaomi](docs/FEASIBILITY-TEST.md), lalu lanjutkan [tahap 2–4](docs/IMPLEMENTATION-PLAN.md).
+
 ## Verifikasi Xiaomi
 
 - [ ] Cocokkan SHA-256 di perangkat, uji APK universal lalu arm64 dari build yang sama, catat hasil instalasi via ADB dan penginstal sistem.

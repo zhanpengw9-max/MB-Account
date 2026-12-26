@@ -4,7 +4,7 @@
 
 # MB Account
 
-**A multi-account browser for Android — unlimited accounts, fully isolated sessions.**
+**A multi-account Android browser with no account limit.**
 
 [![Release](https://github.com/XbibzOfficial777/MB-Account/actions/workflows/release.yml/badge.svg)](https://github.com/XbibzOfficial777/MB-Account/actions/workflows/release.yml)
 [![Latest Release](https://img.shields.io/github/v/release/XbibzOfficial777/MB-Account?style=flat-square&color=E1061B&label=release)](https://github.com/XbibzOfficial777/MB-Account/releases/latest)
@@ -34,11 +34,9 @@
 
 ## About
 
-**MB Account** is a native Android app for managing many web accounts in one
-place. Every account gets its own browser session, **fully isolated** —
-cookies, local/session storage, IndexedDB, cache and service workers never
-mix between accounts. Signing in to account A never disturbs account B,
-no matter how many accounts you have.
+**MB Account** uses named WebView profiles for web accounts. The legacy browser can fall back to shared storage if binding fails. See the [audit](docs/AUDIT.md). Use test accounts only.
+
+On `feasibility/dual-account`, the [A/B probe](docs/FEASIBILITY-TEST.md) uses two fixed configurations from six device presets. It requires separate data directories, verified profiles and document-start injection. Proxy checks cover only the IP test page. JavaScript cannot change TLS or sensors. WebRTC may expose your IP. There is no VPN/TUN protection. See the [implementation plan](docs/IMPLEMENTATION-PLAN.md).
 
 Built with **Kotlin + Jetpack Compose + Material 3 Expressive**, a black-and-red
 theme taken from its icon, smooth spring animations and an animated splash
@@ -135,9 +133,9 @@ app/src/main/java/app/mb/account/
 
 Requires JDK 21 and Android SDK Platform 37.1 + Build-Tools 36.0.0.
 
+Run from the root of this branch.
+
 ```bash
-git clone https://github.com/XbibzOfficial777/MB-Account.git
-cd MB-Account
 ./gradlew :app:testDebugUnitTest   # unit tests
 ./gradlew :app:assembleDebug       # debug APK
 ```

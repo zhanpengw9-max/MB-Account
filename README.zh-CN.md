@@ -4,7 +4,7 @@
 
 # MB Account
 
-**Android 多账号浏览器 —— 账号数量无上限，会话完全隔离。**
+**Android 多账号浏览器，账号数量无上限。**
 
 [![Release](https://github.com/XbibzOfficial777/MB-Account/actions/workflows/release.yml/badge.svg)](https://github.com/XbibzOfficial777/MB-Account/actions/workflows/release.yml)
 [![Latest Release](https://img.shields.io/github/v/release/XbibzOfficial777/MB-Account?style=flat-square&color=E1061B&label=release)](https://github.com/XbibzOfficial777/MB-Account/releases/latest)
@@ -34,10 +34,9 @@
 
 ## 简介
 
-**MB Account** 是一款原生 Android 应用，用于在一个地方管理多个网页账号。
-每个账号都有自己**完全隔离**的浏览器会话 —— Cookie、本地/会话存储、
-IndexedDB、缓存和 Service Worker 永不串扰。登录账号 A 不会影响账号 B，
-无论你有多少个账号。
+**MB Account** 使用命名 WebView Profile 管理网页账号。旧浏览器绑定失败时仍可能回退到共享存储，详见[审计](docs/AUDIT.md)。请仅使用测试账号。
+
+`feasibility/dual-account` 分支的[双账号自检](docs/FEASIBILITY-TEST.md)从六款机型预设中选用两份固定配置，要求独立目录、Profile 读回校验和文档开始注入。代理验证仅覆盖出口 IP 自检页。JS 不覆盖 TLS 和传感器，WebRTC 仍可能泄漏真实 IP，尚无 VPN/TUN 防漏层。详见[实施计划](docs/IMPLEMENTATION-PLAN.md)。
 
 采用 **Kotlin + Jetpack Compose + Material 3 Expressive** 构建，黑红配色
 取自应用图标，弹簧动画流畅，并带有动态启动屏。设计轻量：依赖极少，
@@ -134,9 +133,9 @@ app/src/main/java/app/mb/account/
 
 需要 JDK 21 与 Android SDK Platform 37.1 + Build-Tools 36.0.0。
 
+在本分支的仓库根目录执行。
+
 ```bash
-git clone https://github.com/XbibzOfficial777/MB-Account.git
-cd MB-Account
 ./gradlew :app:testDebugUnitTest   # 单元测试
 ./gradlew :app:assembleDebug       # 调试 APK
 ```

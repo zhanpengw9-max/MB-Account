@@ -6,6 +6,8 @@ versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+- Uji A/B memakai dua dari enam preset perangkat. Verifikasi profil dan injeksi saat dokumen mulai dimuat wajib berhasil sebelum uji IP. Lihat [rencana](docs/IMPLEMENTATION-PLAN.md).
+
 - Target API 36 dan Build Tools 36.0.0. CI dua akun menguji compileSdk 36 dan memeriksa APK universal serta arm64.
 
 ## [1.5.4] - 2026-12-26
