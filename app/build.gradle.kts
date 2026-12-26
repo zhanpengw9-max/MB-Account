@@ -17,16 +17,18 @@ val hasReleaseSigning = keystorePath != null && file(keystorePath).exists()
 android {
     namespace = "app.mb.account"
     compileSdk {
-        version = release(37) {
+        version = if (providers.gradleProperty("compileApi36").orNull == "true") {
+            release(36)
+        } else release(37) {
             minorApiLevel = 1
         }
     }
-    buildToolsVersion = "37.0.0"
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "app.mb.account"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
         vectorDrawables.useSupportLibrary = true
