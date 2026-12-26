@@ -19,15 +19,14 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.*
@@ -35,8 +34,8 @@ import app.mb.account.MbApplication
 import app.mb.account.data.ThemeMode
 import app.mb.account.ui.MbTheme
 
-private val PasswordMask = VisualTransformation { text ->
-    TransformedText(AnnotatedString("•".repeat(text.length)), OffsetMapping.Identity)
+private val PasswordMask = OutputTransformation {
+    for (index in 0 until length) replace(index, index + 1, "•")
 }
 
 private const val REQUIRED = "并发需要 Android 9 及以上版本支持独立目录"
@@ -99,7 +98,7 @@ abstract class AccountActivity(private val slot: String) : ComponentActivity() {
         var host by remember { mutableStateOf("") }
         var port by remember { mutableStateOf("") }
         var user by remember { mutableStateOf("") }
-        var password by remember { mutableStateOf("") }
+        val password = remember { TextFieldState() }
         Row {
             FilterChip(!socks, { socks = false }, { Text("HTTP") })
             Spacer(Modifier.width(8.dp))
@@ -112,14 +111,19 @@ abstract class AccountActivity(private val slot: String) : ComponentActivity() {
         }
         Row {
             OutlinedTextField(user, { user = it }, Modifier.weight(1f), label = { Text("用户名") }, singleLine = true)
-            OutlinedTextField(password, { password = it }, Modifier.weight(1f), label = { Text("密码") },
+            OutlinedTextField(
+                state = password,
+                modifier = Modifier.weight(1f),
+                label = { Text("密码") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                visualTransformation = PasswordMask, singleLine = true)
+                outputTransformation = PasswordMask,
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
         }
         Button(enabled = !busy, onClick = {
             stopProbe()
             val config = runCatching {
-                Upstream(socks, host.trim(), port.toInt(), user, password)
+                Upstream(socks, host.trim(), port.toInt(), user, password.text.toString())
             }.getOrNull()
             if (config == null) status = "代理配置无效" else begin(config)
         }) { Text("检测出口 IP") }
