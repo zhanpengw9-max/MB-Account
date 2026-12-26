@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -134,6 +133,10 @@ abstract class AccountActivity(private val slot: String) : ComponentActivity() {
         busy = true
         status = "验证代理中…"
         runCatching {
+            if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                fail(id, "WebView 不支持文档开始注入")
+                return
+            }
             check(WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE))
             check(WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE))
             val server = Forwarder(config) {
@@ -175,15 +178,30 @@ abstract class AccountActivity(private val slot: String) : ComponentActivity() {
             allowContentAccess = false
             cacheMode = WebSettings.LOAD_NO_CACHE
         }
-        val early = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
-        if (early) WebViewCompat.addDocumentStartJavaScript(web, probe.script, setOf(ORIGIN))
-        web.webViewClient = object : WebViewClient() {
-            override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
-                if (!early && generation == id) view.evaluateJavascript(probe.script, null)
-            }
+        val nativeHints = WebViewFeature.isFeatureSupported(WebViewFeature.USER_AGENT_METADATA)
+        if (nativeHints) with(probe.identity) {
+            val brand = UserAgentMetadata.BrandVersion.Builder()
+                .setBrand(browserBrand)
+                .setMajorVersion(majorVersion)
+                .setFullVersion(fullVersion)
+                .build()
+            val metadata = UserAgentMetadata.Builder()
+                .setBrandVersionList(listOf(brand))
+                .setFullVersion(fullVersion)
+                .setPlatform("Android")
+                .setPlatformVersion(platformVersion)
+                .setModel(device.model)
+                .setArchitecture("arm")
+                .setBitness(64)
+                .setMobile(true)
+                .build()
+            WebSettingsCompat.setUserAgentMetadata(web.settings, metadata)
         }
+        WebViewCompat.addDocumentStartJavaScript(web, probe.script, setOf(ORIGIN))
+        web.webViewClient = WebViewClient()
         web.webChromeClient = object : WebChromeClient() {
             override fun onReceivedTitle(view: WebView, title: String?) {
+                if (title == "injection-failed") view.post { fail(id, "指纹注入校验失败") }
                 if (title == "failed") view.post { fail(id, "出口检测失败，请检查代理") }
                 if (title == "complete" && generation == id) {
                     if (relay?.receivedTunnel != true) {
@@ -197,7 +215,8 @@ abstract class AccountActivity(private val slot: String) : ComponentActivity() {
             }
         }
         container.addView(web)
-        status = if (early) "Profile 已核验 · 文档开始注入" else "Profile 已核验 · 降级 onPageStarted"
+        val hints = if (nativeHints) "原生 + JS" else "仅 JS"
+        status = "Profile 已核验 · 文档开始注入 · UA-CH $hints"
         web.loadDataWithBaseURL("$ORIGIN/", probe.html, "text/html", "UTF-8", null)
         busy = false
     }
