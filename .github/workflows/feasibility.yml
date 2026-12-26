@@ -1,6 +1,8 @@
 name: Dual account debug
 on:
   workflow_dispatch:
+  push:
+    branches: [feasibility/dual-account]
 
 permissions:
   contents: read
