@@ -43,7 +43,7 @@ jobs:
           SDKMANAGER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-37.1" "build-tools;37.0.0" "platform-tools"
+          "$SDKMANAGER" "platforms;android-37.1" "build-tools;36.0.0" "platform-tools"
 
       - name: Resolve version
         id: version
@@ -103,10 +103,10 @@ jobs:
           ls -lh app/build/outputs/apk/release/
           for APK in app/build/outputs/apk/release/*.apk; do
             echo "== $APK"
-            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose \
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose \
               --v4-signature-file "$APK.idsig" "$APK" \
               | grep -E "Verified using|Number of signers"
-            "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$APK" \
+            "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" \
               | grep -E "^package:|^native-code:" || true
           done
 
