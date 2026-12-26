@@ -53,7 +53,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MBAccount"
         android:usesCleartextTraffic="true"
-        tools:targetApi="37">
+        tools:targetApi="36">
 
         <activity
             android:name=".feasibility.AccountAActivity"
