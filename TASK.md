@@ -2,6 +2,10 @@
 
 > App: **MB Account** · Package: `app.mb.account` · About: **Xbibz Official Technology ID**
 
+## Verifikasi Xiaomi
+
+- [ ] Cocokkan SHA-256 di perangkat, uji APK universal lalu arm64 dari build yang sama, catat hasil instalasi via ADB dan penginstal sistem.
+
 ## Selesai
 
 - [x] Riset versi terbaru (26 Des 2026): Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0,

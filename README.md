@@ -100,7 +100,7 @@ check **Settings → About → Session isolation**.
 | Android Gradle Plugin | 9.5.3 (built-in Kotlin) |
 | Gradle | 9.9.4 |
 | AndroidX WebKit | 1.18.0 |
-| compileSdk / targetSdk / minSdk | 37.1 / 37 / 26 |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 26 |
 | JDK | 21 |
 
 ## Architecture
@@ -133,7 +133,7 @@ app/src/main/java/app/mb/account/
 
 ## Build
 
-Requires JDK 21 and Android SDK Platform 37.1 + Build-Tools 37.0.0.
+Requires JDK 21 and Android SDK Platform 37.1 + Build-Tools 36.0.0.
 
 ```bash
 git clone https://github.com/XbibzOfficial777/MB-Account.git

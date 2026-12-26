@@ -100,7 +100,7 @@ statusnya bisa dicek di **Pengaturan → Tentang → Isolasi sesi**.
 | Android Gradle Plugin | 9.5.3 (built-in Kotlin) |
 | Gradle | 9.9.4 |
 | AndroidX WebKit | 1.18.0 |
-| compileSdk / targetSdk / minSdk | 37.1 / 37 / 26 |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 26 |
 | JDK | 21 |
 
 ## Arsitektur
@@ -132,7 +132,7 @@ app/src/main/java/app/mb/account/
 
 ## Build
 
-Butuh JDK 21 dan Android SDK Platform 37.1 + Build-Tools 37.0.0.
+Butuh JDK 21 dan Android SDK Platform 37.1 + Build-Tools 36.0.0.
 
 ```bash
 git clone https://github.com/XbibzOfficial777/MB-Account.git

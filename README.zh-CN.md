@@ -99,7 +99,7 @@ IndexedDB、缓存和 Service Worker 永不串扰。登录账号 A 不会影响�
 | Android Gradle Plugin | 9.5.3（内置 Kotlin） |
 | Gradle | 9.9.4 |
 | AndroidX WebKit | 1.18.0 |
-| compileSdk / targetSdk / minSdk | 37.1 / 37 / 26 |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 26 |
 | JDK | 21 |
 
 ## 架构
@@ -132,7 +132,7 @@ app/src/main/java/app/mb/account/
 
 ## 构建
 
-需要 JDK 21 与 Android SDK Platform 37.1 + Build-Tools 37.0.0。
+需要 JDK 21 与 Android SDK Platform 37.1 + Build-Tools 36.0.0。
 
 ```bash
 git clone https://github.com/XbibzOfficial777/MB-Account.git

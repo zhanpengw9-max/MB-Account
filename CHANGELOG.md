@@ -4,6 +4,10 @@ Semua perubahan penting MB Account dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/),
 versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [Unreleased]
+
+- Target API 36 dan Build Tools 36.0.0. CI dua akun menguji compileSdk 36 dan memeriksa APK universal serta arm64.
+
 ## [1.5.4] - 2026-12-26
 
 ### Diperbaiki
